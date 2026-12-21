@@ -1,0 +1,2 @@
+description: Use this package when you need a Unicode character property that the Swift standard library does not give, such as the Joining_Type, Script, Hangul_Syllable_Type or decomposition mapping of a code point.
+class: standard
