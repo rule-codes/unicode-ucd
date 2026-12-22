@@ -1,6 +1,6 @@
 extension Unicode.UCD {
 
-    @frozen public struct Decomposition: Sendable, Hashable {
+    @frozen public struct Decomposition: Hashable {
 
         public let kind: Kind
 

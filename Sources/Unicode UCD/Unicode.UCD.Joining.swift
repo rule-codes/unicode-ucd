@@ -1,6 +1,6 @@
 extension Unicode.UCD {
 
-    @frozen public enum Joining: UInt8, Sendable, Hashable, CaseIterable {
+    @frozen public enum Joining: UInt8, Hashable, CaseIterable {
 
         case nonJoining
 

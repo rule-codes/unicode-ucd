@@ -1,6 +1,6 @@
 extension Unicode.UCD {
 
-    @frozen public enum Hangul: Sendable, Hashable, CaseIterable {
+    @frozen public enum Hangul: Hashable, CaseIterable {
 
         case notApplicable
 

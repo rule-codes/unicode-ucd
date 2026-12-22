@@ -1,6 +1,6 @@
 extension Unicode.UCD.Decomposition {
 
-    @frozen public enum Kind: UInt8, Sendable, Hashable, CaseIterable {
+    @frozen public enum Kind: UInt8, Hashable, CaseIterable {
         case canonical
         case font
         case noBreak
