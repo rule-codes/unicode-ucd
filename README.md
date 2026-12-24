@@ -22,3 +22,14 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - tvOS 27
 - watchOS 27
 - visionOS 27
+
+## Interface
+
+### Unicode_UCD
+
+- `Unicode.UCD` (enum)
+- `Unicode.UCD.Decomposition` (struct)
+- `Unicode.UCD.Decomposition.Kind` (enum)
+- `Unicode.UCD.Hangul` (enum)
+- `Unicode.UCD.Joining` (enum)
+- `Unicode.UCD.Width` (enum)
