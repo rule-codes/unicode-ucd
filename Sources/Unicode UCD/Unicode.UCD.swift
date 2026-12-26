@@ -1,6 +1,6 @@
 extension Unicode {
 
-    @frozen public enum UCD {}
+    public enum UCD {}
 }
 
 extension Unicode.UCD {
