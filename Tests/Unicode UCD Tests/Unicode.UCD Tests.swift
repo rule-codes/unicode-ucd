@@ -81,3 +81,43 @@ extension `Unicode.UCD Tests`.Test.`Edge Case` {
         #expect(Unicode.UCD.Decomposition("\u{10FFFF}") == nil)
     }
 }
+
+extension `Unicode.UCD Tests`.Test.`Edge Case` {
+
+    @Test
+    func `the first and the last Hangul syllable have their type and decomposition`() {
+        #expect(Unicode.UCD.Hangul("\u{ABFF}") == .notApplicable)
+        #expect(Unicode.UCD.Hangul("\u{D788}") == .leadingVowel)
+        #expect(Unicode.UCD.Hangul("\u{D7A3}") == .leadingVowelTrailing)
+        #expect(Unicode.UCD.Hangul("\u{D7A4}") == .notApplicable)
+        #expect(Unicode.UCD.Decomposition("\u{ABFF}") == nil)
+        #expect(Unicode.UCD.Decomposition("\u{D788}") == .init(kind: .canonical, mapping: ["\u{1112}", "\u{1175}"]))
+        #expect(Unicode.UCD.Decomposition("\u{D7A3}") == .init(kind: .canonical, mapping: ["\u{D788}", "\u{11C2}"]))
+        #expect(Unicode.UCD.Decomposition("\u{D7A4}") == nil)
+    }
+
+    @Test
+    func `the first and the last listed code point of a property have its value`() {
+        #expect(Unicode.UCD.Decomposition("\u{0}") == nil)
+        #expect(Unicode.UCD.Decomposition("\u{A0}") == .init(kind: .noBreak, mapping: [" "]))
+        #expect(Unicode.UCD.Decomposition("\u{2FA1D}") == .init(kind: .canonical, mapping: ["\u{2A600}"]))
+        #expect(Unicode.UCD.Decomposition("\u{2FA1E}") == nil)
+        #expect(Unicode.UCD.Joining("\u{0}") == .nonJoining)
+        #expect(Unicode.UCD.Joining("\u{AD}") == .transparent)
+        #expect(Unicode.UCD.Joining("\u{E01EF}") == .transparent)
+        #expect(Unicode.UCD.Joining("\u{E01F0}") == .nonJoining)
+        #expect(ISO.`15924`.Alpha4(script: "\u{0}") == .Zyyy)
+        #expect(ISO.`15924`.Alpha4(script: "\u{E01EF}") == .Zinh)
+        #expect(ISO.`15924`.Alpha4(script: "\u{E01F0}") == .Zzzz)
+    }
+
+    @Test
+    func `every line of UnicodeData.txt with a decomposition and every syllable has a mapping`() {
+        var mapped = 0
+        for point in 0...0x10FFFF as ClosedRange<UInt32> {
+            guard let scalar = Unicode.Scalar(point) else { continue }
+            if let decomposition = Unicode.UCD.Decomposition(scalar), !decomposition.mapping.isEmpty { mapped += 1 }
+        }
+        #expect(mapped == 5914 + 11172)
+    }
+}

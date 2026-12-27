@@ -30,7 +30,7 @@ extension Unicode.UCD.Hangul {
             self = .trailing
 
         case 0xAC00...0xD7A3:
-            self = (scalar.value - 0xAC00) % 28 == 0 ? .leadingVowel : .leadingVowelTrailing
+            self = (scalar.value &- 0xAC00) % 28 == 0 ? .leadingVowel : .leadingVowelTrailing
 
         default:
             self = .notApplicable

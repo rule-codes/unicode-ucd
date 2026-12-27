@@ -1,0 +1,9 @@
+[
+  {
+    "place": "Sources/Unicode UCD/Unicode.UCD.swift row arithmetic",
+    "digest": "7d857f062822fdbb-9d661d9060194b09",
+    "claim": "safe",
+    "reason": "half is at most count / 2, and count starts at table.count / width and only shrinks (count -= half), so half * width is at most table.count / 2 and fits.",
+    "writer": 9843
+  }
+]
