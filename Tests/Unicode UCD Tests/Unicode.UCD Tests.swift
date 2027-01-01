@@ -22,6 +22,20 @@ extension `Unicode.UCD Tests`.Test.Unit {
     }
 
     @Test
+    func `a code point has the Bidi_Class DerivedBidiClass gives it`() {
+        #expect(Unicode.UCD.Bidi("a") == .leftToRight)
+        #expect(Unicode.UCD.Bidi("\u{05D0}") == .rightToLeft)
+        #expect(Unicode.UCD.Bidi("\u{0628}") == .arabicLetter)
+        #expect(Unicode.UCD.Bidi("1") == .europeanNumber)
+        #expect(Unicode.UCD.Bidi("\u{0661}") == .arabicNumber)
+        #expect(Unicode.UCD.Bidi("-") == .europeanSeparator)
+        #expect(Unicode.UCD.Bidi("\u{0300}") == .nonspacingMark)
+        #expect(Unicode.UCD.Bidi("\u{200C}") == .boundaryNeutral)
+        #expect(Unicode.UCD.Bidi("\u{2069}") == .popDirectionalIsolate)
+        #expect(Unicode.UCD.Bidi("\u{10FFFF}") == .boundaryNeutral)
+    }
+
+    @Test
     func `a code point has the script Scripts.txt gives it`() {
         #expect(ISO.`15924`.Alpha4(script: "\u{03B1}") == .Grek)
         #expect(ISO.`15924`.Alpha4(script: "\u{05D0}") == .Hebr)
