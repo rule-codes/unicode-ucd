@@ -14,6 +14,9 @@ let package = Package(
     products: [
         .library(name: "Unicode UCD", targets: ["Unicode UCD"])
     ],
+    traits: [
+        .trait(name: "Script", description: "The Script of a code point, as iso-15924's ISO.15924.Alpha4")
+    ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/iso-15924", branch: "main")
     ],
@@ -21,13 +24,14 @@ let package = Package(
         .target(
             name: "Unicode UCD",
             dependencies: [
-                .product(name: "ISO 15924", package: "iso-15924")
+                .product(name: "ISO 15924", package: "iso-15924", condition: .when(traits: ["Script"]))
             ]
         ),
         .testTarget(
             name: "Unicode UCD Tests",
             dependencies: [
-                .target(name: "Unicode UCD")
+                .target(name: "Unicode UCD"),
+                .product(name: "ISO 15924", package: "iso-15924", condition: .when(traits: ["Script"])),
             ]
         ),
     ],

@@ -1,6 +1,10 @@
 import Testing
 import Unicode_UCD
 
+#if Script
+    import ISO_15924
+#endif
+
 enum `Unicode.UCD Tests` {}
 
 extension `Unicode.UCD Tests` {
@@ -34,18 +38,6 @@ extension `Unicode.UCD Tests`.Test.Unit {
         #expect(Unicode.UCD.Bidi("\u{2069}") == .popDirectionalIsolate)
         #expect(Unicode.UCD.Bidi("\u{10FFFF}") == .boundaryNeutral)
     }
-
-    @Test
-    func `a code point has the script Scripts.txt gives it`() {
-        #expect(ISO.`15924`.Alpha4(script: "\u{03B1}") == .Grek)
-        #expect(ISO.`15924`.Alpha4(script: "\u{05D0}") == .Hebr)
-        #expect(ISO.`15924`.Alpha4(script: "\u{3042}") == .Hira)
-        #expect(ISO.`15924`.Alpha4(script: "\u{30A2}") == .Kana)
-        #expect(ISO.`15924`.Alpha4(script: "\u{4E00}") == .Hani)
-        #expect(ISO.`15924`.Alpha4(script: "A") == .Latn)
-        #expect(ISO.`15924`.Alpha4(script: "\u{0300}") == .Zinh)
-        #expect(ISO.`15924`.Alpha4(script: " ") == .Zyyy)
-    }
 }
 
 extension `Unicode.UCD Tests`.Test.`Edge Case` {
@@ -53,8 +45,6 @@ extension `Unicode.UCD Tests`.Test.`Edge Case` {
     @Test
     func `a code point outside every range has the default value`() {
         #expect(Unicode.UCD.Joining("A") == .nonJoining)
-        #expect(ISO.`15924`.Alpha4(script: "\u{0378}") == .Zzzz)
-        #expect(ISO.`15924`.Alpha4(script: "\u{10FFFF}") == .Zzzz)
         #expect(Unicode.UCD.Joining("\u{10FFFF}") == .nonJoining)
     }
 }
@@ -120,9 +110,6 @@ extension `Unicode.UCD Tests`.Test.`Edge Case` {
         #expect(Unicode.UCD.Joining("\u{AD}") == .transparent)
         #expect(Unicode.UCD.Joining("\u{E01EF}") == .transparent)
         #expect(Unicode.UCD.Joining("\u{E01F0}") == .nonJoining)
-        #expect(ISO.`15924`.Alpha4(script: "\u{0}") == .Zyyy)
-        #expect(ISO.`15924`.Alpha4(script: "\u{E01EF}") == .Zinh)
-        #expect(ISO.`15924`.Alpha4(script: "\u{E01F0}") == .Zzzz)
     }
 
     @Test
@@ -135,3 +122,38 @@ extension `Unicode.UCD Tests`.Test.`Edge Case` {
         #expect(mapped == 5914 + 11172)
     }
 }
+
+#if Script
+
+    extension `Unicode.UCD Tests`.Test.Unit {
+
+        @Test
+        func `a code point has the script Scripts.txt gives it`() {
+            #expect(ISO.`15924`.Alpha4(script: "\u{03B1}") == .Grek)
+            #expect(ISO.`15924`.Alpha4(script: "\u{05D0}") == .Hebr)
+            #expect(ISO.`15924`.Alpha4(script: "\u{3042}") == .Hira)
+            #expect(ISO.`15924`.Alpha4(script: "\u{30A2}") == .Kana)
+            #expect(ISO.`15924`.Alpha4(script: "\u{4E00}") == .Hani)
+            #expect(ISO.`15924`.Alpha4(script: "A") == .Latn)
+            #expect(ISO.`15924`.Alpha4(script: "\u{0300}") == .Zinh)
+            #expect(ISO.`15924`.Alpha4(script: " ") == .Zyyy)
+        }
+    }
+
+    extension `Unicode.UCD Tests`.Test.`Edge Case` {
+
+        @Test
+        func `a code point outside every range of Scripts.txt has the script Zzzz`() {
+            #expect(ISO.`15924`.Alpha4(script: "\u{0378}") == .Zzzz)
+            #expect(ISO.`15924`.Alpha4(script: "\u{10FFFF}") == .Zzzz)
+        }
+
+        @Test
+        func `the first and the last listed code point of Scripts.txt have their script`() {
+            #expect(ISO.`15924`.Alpha4(script: "\u{0}") == .Zyyy)
+            #expect(ISO.`15924`.Alpha4(script: "\u{E01EF}") == .Zinh)
+            #expect(ISO.`15924`.Alpha4(script: "\u{E01F0}") == .Zzzz)
+        }
+    }
+
+#endif
